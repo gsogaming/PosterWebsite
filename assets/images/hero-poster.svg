@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Featured abstract poster mockup</title>
+  <desc id="desc">A premium framed placeholder poster with abstract city forms.</desc>
+  <rect width="900" height="1120" fill="#11100d"/>
+  <rect x="104" y="64" width="692" height="992" rx="10" fill="#1d1a15" stroke="#7d6b48" stroke-width="6"/>
+  <rect x="150" y="112" width="600" height="896" fill="#0b0b0a"/>
+  <path d="M150 752 382 430 510 572 750 236v772H150Z" fill="#2c2b27"/>
+  <path d="M150 812 362 558 470 680 750 386v622H150Z" fill="#75613d" opacity=".65"/>
+  <path d="M218 198h272v26H218zM218 248h188v10H218z" fill="#d5cab9"/>
+  <circle cx="618" cy="238" r="82" fill="#c8a96a" opacity=".88"/>
+  <path d="M222 860h240v16H222zM222 900h142v10H222z" fill="#d5cab9" opacity=".78"/>
+</svg>
