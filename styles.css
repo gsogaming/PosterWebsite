@@ -254,6 +254,7 @@ h3 {
 .carousel-viewport {
   overflow: hidden;
   padding: 4rem 0;
+  perspective: 1200px;
 }
 
 .carousel-track {
@@ -266,6 +267,7 @@ h3 {
 
 .carousel-slide {
   position: relative;
+  z-index: 1;
   flex: 0 0 clamp(190px, 21vw, 300px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
@@ -279,8 +281,8 @@ h3 {
     inset 0 0 0 11px rgba(244, 240, 232, 0.12),
     0 30px 70px rgba(0, 0, 0, 0.35);
   padding: 14px;
-  opacity: 0.48;
-  transform: translateY(18px) scale(0.86);
+  opacity: 0.42;
+  transform: translateY(20px) scale(0.84);
   transition:
     border-color 420ms var(--ease),
     box-shadow 420ms var(--ease),
@@ -309,19 +311,20 @@ h3 {
 }
 
 .carousel-slide.is-center {
-  z-index: 2;
+  z-index: 4;
   border-color: rgba(200, 169, 106, 0.58);
   box-shadow:
     inset 0 0 0 10px #181511,
     inset 0 0 0 11px rgba(200, 169, 106, 0.24),
     0 46px 100px rgba(0, 0, 0, 0.52);
   opacity: 1;
-  transform: translateY(0) scale(1.08);
+  transform: translateY(0) scale(1.1);
 }
 
 .carousel-slide.is-near {
-  opacity: 0.72;
-  transform: translateY(10px) scale(0.94);
+  z-index: 2;
+  opacity: 0.68;
+  transform: translateY(12px) scale(0.93);
 }
 
 .carousel-slide:hover {
@@ -586,6 +589,44 @@ h3 {
 .interior-image img {
   min-height: 520px;
   object-fit: cover;
+}
+
+.room-mockup {
+  position: relative;
+  background: #090807;
+  /*
+    Fine-tuning guide:
+    --poster-x and --poster-y move the poster from the top-left of the room image.
+    --poster-width and --poster-height resize the poster inside the frame.
+    All values are percentages, so the poster stays aligned as the room image scales.
+  */
+  --poster-x: 38.25%;
+  --poster-y: 15.1%;
+  --poster-width: 23.95%;
+  --poster-height: 65.1%;
+}
+
+.room-mockup .room-base {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.room-mockup .room-poster {
+  position: absolute;
+  top: var(--poster-y);
+  left: var(--poster-x);
+  width: var(--poster-width);
+  height: var(--poster-height);
+  min-height: 0;
+  border-radius: 1px;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.94) contrast(1.04) saturate(0.94);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.28),
+    inset 0 0 28px rgba(255, 255, 255, 0.05);
 }
 
 .detail-grid {

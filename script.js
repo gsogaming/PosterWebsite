@@ -73,8 +73,10 @@ if (carousel && carouselTrack) {
 
   let position = 0;
   let singleSetWidth = 0;
+  let targetPosition = 0;
   let lastFrame = performance.now();
   let isDragging = false;
+  let isSnapping = false;
   let dragStartX = 0;
   let dragStartPosition = 0;
   let interactionSlowdownUntil = 0;
@@ -88,46 +90,70 @@ if (carousel && carouselTrack) {
     singleSetWidth = firstSet.reduce((total, slide) => total + slide.offsetWidth, 0);
     singleSetWidth += gap * firstSet.length;
     position = -singleSetWidth;
+    snapToNearest(false);
+  };
+
+  const getNormalizedPosition = (value) => {
+    if (!singleSetWidth) {
+      return value;
+    }
+
+    let normalizedValue = value;
+
+    if (normalizedValue <= -singleSetWidth * 2) {
+      normalizedValue += singleSetWidth;
+    }
+
+    if (normalizedValue >= 0) {
+      normalizedValue -= singleSetWidth;
+    }
+
+    return normalizedValue;
   };
 
   const normalizePosition = () => {
-    if (!singleSetWidth) {
-      return;
-    }
-
-    if (position <= -singleSetWidth * 2) {
-      position += singleSetWidth;
-    }
-
-    if (position >= 0) {
-      position -= singleSetWidth;
-    }
+    position = getNormalizedPosition(position);
   };
 
-  const updateFocusedSlide = () => {
+  const getNearestSlide = () => {
     const slides = Array.from(carouselTrack.children);
     const carouselRect = carousel.getBoundingClientRect();
     const carouselCenter = carouselRect.left + carouselRect.width / 2;
 
     let closestSlide = null;
     let closestDistance = Number.POSITIVE_INFINITY;
+    let closestOffset = 0;
 
     slides.forEach((slide) => {
       const rect = slide.getBoundingClientRect();
       const slideCenter = rect.left + rect.width / 2;
-      const distance = Math.abs(carouselCenter - slideCenter);
-
-      slide.classList.remove("is-center", "is-near");
+      const offset = carouselCenter - slideCenter;
+      const distance = Math.abs(offset);
 
       if (distance < closestDistance) {
         closestDistance = distance;
         closestSlide = slide;
+        closestOffset = offset;
       }
     });
+
+    return {
+      slide: closestSlide,
+      offset: closestOffset,
+      slides,
+    };
+  };
+
+  const updateFocusedSlide = () => {
+    const { slide: closestSlide, slides } = getNearestSlide();
 
     if (!closestSlide) {
       return;
     }
+
+    slides.forEach((slide) => {
+      slide.classList.remove("is-center", "is-near");
+    });
 
     closestSlide.classList.add("is-center");
 
@@ -143,13 +169,37 @@ if (carousel && carouselTrack) {
     updateFocusedSlide();
   };
 
+  function snapToNearest(animate = true) {
+    renderCarousel();
+    const { offset } = getNearestSlide();
+
+    targetPosition = getNormalizedPosition(position + offset);
+    isSnapping = animate;
+
+    if (!animate) {
+      position = targetPosition;
+      renderCarousel();
+    }
+  }
+
   const animateCarousel = (time) => {
     const delta = Math.min(time - lastFrame, 40);
     const isInteracting = isDragging || time < interactionSlowdownUntil;
-    const speed = isInteracting ? 0.012 : 0.032;
 
     lastFrame = time;
-    position -= delta * speed;
+
+    if (isSnapping) {
+      position += (targetPosition - position) * 0.08;
+
+      if (Math.abs(targetPosition - position) < 0.4) {
+        position = targetPosition;
+        isSnapping = false;
+      }
+    } else if (!isDragging) {
+      const speed = isInteracting ? 0.004 : 0.014;
+      position -= delta * speed;
+    }
+
     renderCarousel();
     window.requestAnimationFrame(animateCarousel);
   };
@@ -158,6 +208,7 @@ if (carousel && carouselTrack) {
 
   const startDrag = (event) => {
     isDragging = true;
+    isSnapping = false;
     dragStartX = getPointerX(event);
     dragStartPosition = position;
     carousel.classList.add("is-dragging");
@@ -181,10 +232,14 @@ if (carousel && carouselTrack) {
 
     isDragging = false;
     carousel.classList.remove("is-dragging");
-    interactionSlowdownUntil = performance.now() + 1200;
+    interactionSlowdownUntil = performance.now() + 1800;
+    snapToNearest(true);
   };
 
-  window.addEventListener("resize", measureCarousel);
+  window.addEventListener("resize", () => {
+    measureCarousel();
+    snapToNearest(false);
+  });
   carousel.addEventListener("pointerdown", startDrag);
   window.addEventListener("pointermove", moveDrag);
   window.addEventListener("pointerup", endDrag);

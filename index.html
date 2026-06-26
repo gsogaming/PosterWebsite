@@ -268,9 +268,32 @@
       </section>
 
       <section class="room-inspiration section-pad" id="inspiration">
-        <div class="interior-image reveal">
-          <!-- TEMP PREVIEW IMAGE: replace with a lifestyle room mockup showing your original posters in an interior. -->
-          <img src="img/Pic2.jpg" alt="Wide poster artwork preview used for room inspiration" />
+        <div
+          class="interior-image room-mockup reveal"
+          style="
+            --poster-x: 38.25%;
+            --poster-y: 15.1%;
+            --poster-width: 23.95%;
+            --poster-height: 65.1%;
+          "
+        >
+          <!--
+            Room mockup component:
+            - The room image below is the untouched base layer.
+            - The poster image is a separate layer placed over the blank frame.
+            - To fine-tune placement, adjust --poster-x, --poster-y, --poster-width, and --poster-height above.
+            - To show another poster in the same room, change only the src on .room-poster.
+          -->
+          <img
+            class="room-base"
+            src="img/PosterShowcase.png"
+            alt="Luxury dark room with a blank framed poster area"
+          />
+          <img
+            class="room-poster"
+            src="img/Pic3.png"
+            alt="Poster artwork placed inside the room frame"
+          />
         </div>
         <div class="interior-copy reveal" data-reveal-delay="120">
           <p class="eyebrow">Room Inspiration</p>
