@@ -31,9 +31,114 @@
       <section class="artwork-detail section-pad">
         <a class="back-link" href="index.html#gallery">Back to gallery</a>
         <div class="artwork-viewer">
-          <div class="artwork-frame reveal">
-            <!-- Artwork source is loaded from img/ by artwork.js using the work query parameter. -->
-            <img id="artworkImage" src="img/Pic3.png" alt="Selected artwork preview" />
+          <div class="artwork-showcase reveal">
+            <div class="artwork-frame artwork-wall-mockup">
+            <!--
+              Buy-screen wall mockup:
+              - Background images are used only as wall/background layers and are not edited.
+              - The artwork below is a separate image placed inside a black frame.
+              - artwork.js changes only #artworkImage based on the clicked work.
+              - Fine-tune placement in CSS with --detail-poster-x, --detail-poster-y,
+                --detail-poster-width, and --detail-poster-height.
+            -->
+              <div class="artwork-wall-bg artwork-wall-bg-current" aria-hidden="true"></div>
+              <div class="artwork-wall-bg artwork-wall-bg-next" aria-hidden="true"></div>
+              <div class="artwork-wall-frame">
+                <img id="artworkImage" src="img/Pic3.png" alt="Selected artwork preview" />
+                <div class="artwork-zoom-lens" aria-hidden="true"></div>
+              </div>
+              <div class="artwork-zoom-preview" aria-hidden="true"></div>
+              <button
+                class="artwork-expand-toggle"
+                type="button"
+                aria-label="Expand artwork preview"
+                aria-expanded="false"
+              >
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+            <div class="background-chooser">
+              <p class="background-chooser-title">Preview In</p>
+              <div class="background-selector" aria-label="Choose artwork wall background">
+                <button
+                  class="background-option is-selected"
+                  type="button"
+                  data-background="img/background/WhiteGallery.png"
+                  style="--swatch-image: url('img/background/WhiteGallery.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">White Gallery</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/RedBricks.png"
+                  data-frame-theme="light"
+                  style="--swatch-image: url('img/background/RedBricks.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Red Bricks</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/BlackMicrocement.png"
+                  data-frame-theme="light"
+                  style="--swatch-image: url('img/background/BlackMicrocement.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Black Microcement</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/MatteBlackSteel.png"
+                  data-frame-theme="light"
+                  style="--swatch-image: url('img/background/MatteBlackSteel.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Matte Black Steel</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/BeigeLimeWash.png"
+                  style="--swatch-image: url('img/background/BeigeLimeWash.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Beige Limewash</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/Softstone Travertine.png"
+                  style="--swatch-image: url('img/background/Softstone Travertine.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Softstone Travertine</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/CortenSteel.png"
+                  data-frame-theme="light"
+                  style="--swatch-image: url('img/background/CortenSteel.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Corten Steel</span>
+                </button>
+                <button
+                  class="background-option"
+                  type="button"
+                  data-background="img/background/OakWoodSlats.png"
+                  data-frame-theme="light"
+                  style="--swatch-image: url('img/background/OakWoodSlats.png')"
+                >
+                  <span class="background-swatch" aria-hidden="true"></span>
+                  <span class="background-name">Oak Wood Slats</span>
+                </button>
+              </div>
+            </div>
           </div>
           <aside class="artwork-info reveal" data-reveal-delay="120">
             <p class="eyebrow" id="artworkCollection">Limited print preview</p>
